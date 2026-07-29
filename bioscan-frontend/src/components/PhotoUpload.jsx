@@ -1,11 +1,13 @@
 import { useState, useCallback, useEffect } from 'react'
 import { useDropzone } from 'react-dropzone'
-import { motion, AnimatePresence, useMotionValue, useTransform } from 'framer-motion'
+import { motion as Motion, AnimatePresence, useMotionValue, useTransform } from 'framer-motion'
 import { Camera, Upload, Loader2, CheckCircle2, Leaf, BarChart3, MapPin, Shield, Scan } from 'lucide-react'
 import { toast } from 'sonner'
 import { identificarEspecie } from '../services/api'
-import { guardarObservacion, obtenerUbicacion, crearMiniatura, limpiarObservaciones } from '../services/observaciones'
+import { guardarObservacion, obtenerUbicacion, crearMiniatura } from '../services/observaciones'
 import { cn } from '../lib/utils'
+import { crearNarracionTaxonomica } from '../lib/speech'
+import SpeechButton from './SpeechButton'
 import gsap from 'gsap'
 
 const springTransition = { type: "spring", stiffness: 70, damping: 20, mass: 1.2 }
@@ -164,7 +166,7 @@ export default function PhotoUpload() {
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-primary/10 blur-[120px] rounded-full pointer-events-none" />
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <motion.div 
+        <Motion.div 
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -177,13 +179,13 @@ export default function PhotoUpload() {
           <p className="text-slate-400 font-medium max-w-2xl mx-auto">
             Procesamiento de visión computacional en tiempo real para especies del Cerro San Pedro
           </p>
-        </motion.div>
+        </Motion.div>
 
         <div className="grid md:grid-cols-2 gap-8">
           {/* Upload zone */}
           <div>
             {!preview ? (
-              <motion.div
+              <Motion.div
                 {...getRootProps()}
                 style={{ rotateX, rotateY, transformPerspective: 1000 }}
                 onMouseMove={handleMouseMove}
@@ -211,9 +213,9 @@ export default function PhotoUpload() {
                   <Camera className="w-4 h-4" />
                   JPG, PNG, WEBP (MAX 10MB)
                 </div>
-              </motion.div>
+              </Motion.div>
             ) : (
-              <motion.div
+              <Motion.div
                 initial={{ opacity: 0, scale: 0.95, rotateX: 10 }}
                 animate={{ opacity: 1, scale: 1, rotateX: 0 }}
                 className="relative rounded-2xl overflow-hidden shadow-[0_0_50px_rgba(22,163,74,0.1)] h-80 perspective-1000"
@@ -239,12 +241,12 @@ export default function PhotoUpload() {
                 >
                   ✕
                 </button>
-              </motion.div>
+              </Motion.div>
             )}
 
             {/* Identify button — solo si ya respondió al permiso de ubicación */}
             {preview && !resultado && permisoAceptado && (
-              <motion.button
+              <Motion.button
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 onClick={handleIdentificar}
@@ -262,14 +264,14 @@ export default function PhotoUpload() {
                     Ejecutar Algoritmo de Visión
                   </>
                 )}
-              </motion.button>
+              </Motion.button>
             )}
           </div>
 
           {/* Result zone */}
           <AnimatePresence mode="wait">
             {resultado ? (
-              <motion.div
+              <Motion.div
                 key="result"
                 initial={{ opacity: 0, x: 20 }}
                 animate={{ opacity: 1, x: 0 }}
@@ -303,6 +305,11 @@ export default function PhotoUpload() {
                   {resultado.descripcion}
                 </p>
 
+                <SpeechButton
+                  texto={crearNarracionTaxonomica(resultado)}
+                  className="mb-4"
+                />
+
                 <div className="flex gap-4 mt-auto">
                   <button
                     onClick={handleReset}
@@ -319,9 +326,9 @@ export default function PhotoUpload() {
                     {guardadoExito ? 'Registro Guardado' : 'Guardar Observación'}
                   </button>
                 </div>
-              </motion.div>
+              </Motion.div>
             ) : (
-              <motion.div
+              <Motion.div
                 key="placeholder"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
@@ -334,7 +341,7 @@ export default function PhotoUpload() {
                     : 'Esperando imagen para análisis taxonómico'
                   }
                 </p>
-              </motion.div>
+              </Motion.div>
             )}
           </AnimatePresence>
         </div>
@@ -344,14 +351,14 @@ export default function PhotoUpload() {
       {/* Diálogo de permiso de geolocalización */}
       <AnimatePresence>
         {showPermiso && (
-          <motion.div
+          <Motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             className="fixed inset-0 z-[100] flex items-center justify-center p-4"
           >
             <div className="absolute inset-0 bg-black/50 backdrop-blur-sm" />
-            <motion.div
+            <Motion.div
               initial={{ scale: 0.9, y: 30 }}
               animate={{ scale: 1, y: 0 }}
               exit={{ scale: 0.9, y: 30 }}
@@ -385,22 +392,22 @@ export default function PhotoUpload() {
                   )}
                 </button>
               </div>
-            </motion.div>
-          </motion.div>
+            </Motion.div>
+          </Motion.div>
         )}
       </AnimatePresence>
 
       {/* Modal de confirmación de guardado */}
       <AnimatePresence>
         {showModal && resultado && (
-          <motion.div
+          <Motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             className="fixed inset-0 z-[100] flex items-center justify-center p-4"
           >
             <div className="absolute inset-0 bg-black/50 backdrop-blur-sm" onClick={() => setShowModal(false)} />
-            <motion.div
+            <Motion.div
               initial={{ scale: 0.95, y: 20 }}
               animate={{ scale: 1, y: 0 }}
               exit={{ scale: 0.95, y: 20 }}
@@ -461,8 +468,8 @@ export default function PhotoUpload() {
                   {guardando ? 'Procesando' : 'Confirmar'}
                 </button>
               </div>
-            </motion.div>
-          </motion.div>
+            </Motion.div>
+          </Motion.div>
         )}
       </AnimatePresence>
 

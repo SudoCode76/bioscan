@@ -1,7 +1,11 @@
-import { motion } from 'framer-motion'
+import { motion as Motion } from 'framer-motion'
 import { Leaf } from 'lucide-react'
+import SpeechButton from './SpeechButton'
+import { crearNarracionTaxonomica } from '../lib/speech'
 
 export default function SpeciesCard({ especie, index = 0 }) {
+  const narracion = crearNarracionTaxonomica(especie)
+
   const getEstadoStyle = (estado) => {
     switch (estado) {
       case 'en peligro': 
@@ -16,7 +20,7 @@ export default function SpeciesCard({ especie, index = 0 }) {
   }
 
   return (
-    <motion.div
+    <Motion.div
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ delay: index * 0.05, duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94] }}
@@ -79,7 +83,8 @@ export default function SpeciesCard({ especie, index = 0 }) {
         <p className="text-[15px] text-slate-400 leading-relaxed line-clamp-3 font-light">
           {especie.descripcion}
         </p>
+        <SpeechButton texto={narracion} className="mt-6" />
       </div>
-    </motion.div>
+    </Motion.div>
   )
 }
