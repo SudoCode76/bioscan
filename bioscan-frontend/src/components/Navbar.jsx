@@ -1,12 +1,13 @@
 import { useState, useEffect, useRef } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { Leaf, Menu, X, Map, BookOpen, Users } from 'lucide-react'
+import { Leaf, Menu, X, Map, BookOpen, Users, Volume2 } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
 
 const links = [
   { to: '/', label: 'Inicio', icon: Leaf },
   { to: '/catalogo', label: 'Catálogo', icon: BookOpen },
   { to: '/mapa', label: 'Mapa', icon: Map },
+  { to: '/multimedia', label: 'BioSonidos', icon: Volume2 },
   { to: '/nosotros', label: 'Nosotros', icon: Users },
 ]
 

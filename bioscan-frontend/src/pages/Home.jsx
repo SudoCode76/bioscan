@@ -9,6 +9,8 @@ import { motion } from 'framer-motion'
 import { getObservaciones } from '../services/observaciones'
 import especiesReferencia from '../data/especies.json'
 
+import BioSoundStudio from '../components/BioSoundStudio'
+
 export default function Home() {
   const uploadRef = useRef(null)
   const [observaciones, setObservaciones] = useState(() => {
@@ -46,6 +48,11 @@ export default function Home() {
       </div>
 
       <Dashboard />
+
+      {/* Seccion Módulo Multimedia BioSonidos */}
+      <section className="py-16 relative z-10 border-t border-white/10 bg-gradient-to-b from-[#030704] via-[#050e08] to-[#030704]">
+        <BioSoundStudio />
+      </section>
 
       {/* Map section */}
       <section className="py-24 relative z-10 border-t border-white/10">
