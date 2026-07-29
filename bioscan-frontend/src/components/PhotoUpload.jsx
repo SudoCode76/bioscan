@@ -307,6 +307,7 @@ export default function PhotoUpload() {
 
                 <SpeechButton
                   texto={crearNarracionTaxonomica(resultado)}
+                  titulo={resultado.nombre}
                   className="mb-4"
                 />
 

@@ -83,7 +83,7 @@ export default function SpeciesCard({ especie, index = 0 }) {
         <p className="text-[15px] text-slate-400 leading-relaxed line-clamp-3 font-light">
           {especie.descripcion}
         </p>
-        <SpeechButton texto={narracion} className="mt-6" />
+        <SpeechButton texto={narracion} titulo={especie.nombre_comun} className="mt-6" />
       </div>
     </Motion.div>
   )
