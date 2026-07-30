@@ -1,12 +1,13 @@
 import { useState, useEffect, useRef } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { Leaf, Menu, X, Map, BookOpen, Users } from 'lucide-react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { Leaf, Menu, X, Map, BookOpen, Users, Volume2 } from 'lucide-react'
+import { motion as Motion, AnimatePresence } from 'framer-motion'
 
 const links = [
   { to: '/', label: 'Inicio', icon: Leaf },
   { to: '/catalogo', label: 'Catálogo', icon: BookOpen },
   { to: '/mapa', label: 'Mapa', icon: Map },
+  { to: '/multimedia', label: 'BioSonidos', icon: Volume2 },
   { to: '/nosotros', label: 'Nosotros', icon: Users },
 ]
 
@@ -38,20 +39,21 @@ export default function Navbar() {
         <div className={`flex items-center justify-between transition-all duration-500 ${scrolled ? 'h-14' : 'h-16'}`}>
           {/* Logo con micro-animación orgánica */}
           <Link to="/" className="flex items-center gap-2.5 group">
-            <motion.div 
+            <Motion.div
               className="w-9 h-9 bg-primary rounded-xl flex items-center justify-center"
               whileHover={{ scale: 1.1, rotate: 5 }}
               whileTap={{ scale: 0.95 }}
               transition={{ type: "spring", stiffness: 400, damping: 15 }}
             >
               <Leaf className="w-5 h-5 text-white" />
-            </motion.div>
+            </Motion.div>
             <span className="text-xl font-bold text-white tracking-tight">BioScan</span>
           </Link>
 
           {/* Desktop links con indicador deslizante */}
           <div className="hidden md:flex items-center gap-2 relative">
-            {links.map(({ to, label, icon: Icon }) => {
+            {links.map((link) => {
+              const { to, label, icon: Icon } = link
               const isActive = location.pathname === to
               return (
                 <Link
@@ -69,7 +71,7 @@ export default function Navbar() {
                   
                   {/* Indicador líquido bioluminiscente */}
                   {isActive && (
-                    <motion.div
+                    <Motion.div
                       layoutId="navbar-indicator"
                       className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 bg-emerald-400 rounded-full"
                       style={{ boxShadow: '0 0 10px rgba(52, 211, 153, 0.8), 0 0 20px rgba(52, 211, 153, 0.4)' }}
@@ -82,37 +84,38 @@ export default function Navbar() {
           </div>
 
           {/* Mobile toggle */}
-          <motion.button
+          <Motion.button
             onClick={() => setOpen(!open)}
             className="md:hidden p-2 rounded-xl text-slate-400 hover:bg-white/5 hover:text-white transition-colors"
             whileTap={{ scale: 0.9 }}
           >
             <AnimatePresence mode="wait">
               {open ? (
-                <motion.div key="close" initial={{ rotate: -90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: 90, opacity: 0 }} transition={{ duration: 0.2 }}>
+                <Motion.div key="close" initial={{ rotate: -90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: 90, opacity: 0 }} transition={{ duration: 0.2 }}>
                   <X className="w-6 h-6" />
-                </motion.div>
+                </Motion.div>
               ) : (
-                <motion.div key="menu" initial={{ rotate: 90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: -90, opacity: 0 }} transition={{ duration: 0.2 }}>
+                <Motion.div key="menu" initial={{ rotate: 90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: -90, opacity: 0 }} transition={{ duration: 0.2 }}>
                   <Menu className="w-6 h-6" />
-                </motion.div>
+                </Motion.div>
               )}
             </AnimatePresence>
-          </motion.button>
+          </Motion.button>
         </div>
 
         {/* Mobile menu con reveal orgánico */}
         <AnimatePresence>
           {open && (
-            <motion.div 
+            <Motion.div
               className="md:hidden pb-4 space-y-1 overflow-hidden"
               initial={{ height: 0, opacity: 0 }}
               animate={{ height: "auto", opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
               transition={{ duration: 0.35, ease: [0.25, 0.46, 0.45, 0.94] }}
             >
-              {links.map(({ to, label, icon: Icon }, i) => (
-                <motion.div
+              {links.map((link, i) => {
+                const { to, label, icon: Icon } = link
+                return <Motion.div
                   key={to}
                   initial={{ x: -20, opacity: 0 }}
                   animate={{ x: 0, opacity: 1 }}
@@ -130,9 +133,9 @@ export default function Navbar() {
                     <Icon className={`w-5 h-5 ${location.pathname === to ? 'text-primary' : ''}`} />
                     {label}
                   </Link>
-                </motion.div>
-              ))}
-            </motion.div>
+                </Motion.div>
+              })}
+            </Motion.div>
           )}
         </AnimatePresence>
       </div>

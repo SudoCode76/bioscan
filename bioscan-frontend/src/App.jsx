@@ -15,7 +15,10 @@ import Preloader from './components/Preloader'
 import Home from './pages/Home'
 import Catalog from './pages/Catalog'
 import MapPage from './pages/MapPage'
+import BioSound from './pages/BioSound'
 import About from './pages/About'
+import { BioAudioProvider } from './context/AudioContext'
+import GlobalAudioPlayer from './components/GlobalAudioPlayer'
 
 function MainLayout() {
   const location = useLocation()
@@ -28,11 +31,13 @@ function MainLayout() {
             <Route path="/" element={<PageTransition><Home /></PageTransition>} />
             <Route path="/catalogo" element={<PageTransition><Catalog /></PageTransition>} />
             <Route path="/mapa" element={<PageTransition><MapPage /></PageTransition>} />
+            <Route path="/multimedia" element={<PageTransition><BioSound /></PageTransition>} />
             <Route path="/nosotros" element={<PageTransition><About /></PageTransition>} />
             <Route path="*" element={<PageTransition><NotFound /></PageTransition>} />
           </Routes>
         </AnimatePresence>
       </main>
+      <GlobalAudioPlayer />
       <Chatbot />
       <Footer />
     </>
@@ -46,12 +51,14 @@ export default function App() {
     <ReactLenis root>
       <HelmetProvider>
         <GlobalErrorBoundary>
-          {loading && <Preloader onComplete={() => setLoading(false)} />}
-          <CustomCursor />
-          <div className="min-h-screen flex flex-col bg-[#030704] text-slate-200 w-full relative">
-            <Toaster theme="dark" position="bottom-right" toastOptions={{ style: { background: '#030704', border: '1px solid rgba(255,255,255,0.1)', color: '#fff' } }} />
-            <MainLayout />
-          </div>
+          <BioAudioProvider>
+            {loading && <Preloader onComplete={() => setLoading(false)} />}
+            <CustomCursor />
+            <div className="min-h-screen flex flex-col bg-[#030704] text-slate-200 w-full relative">
+              <Toaster theme="dark" position="bottom-right" toastOptions={{ style: { background: '#030704', border: '1px solid rgba(255,255,255,0.1)', color: '#fff' } }} />
+              <MainLayout />
+            </div>
+          </BioAudioProvider>
         </GlobalErrorBoundary>
       </HelmetProvider>
     </ReactLenis>

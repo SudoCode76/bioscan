@@ -5,9 +5,10 @@ import PhotoUpload from '../components/PhotoUpload'
 import Dashboard from '../components/Dashboard'
 import MapView from '../components/MapView'
 import SpeciesCard from '../components/SpeciesCard'
-import { motion } from 'framer-motion'
+import { motion as Motion } from 'framer-motion'
 import { getObservaciones } from '../services/observaciones'
 import especiesReferencia from '../data/especies.json'
+import BioSoundStudio from '../components/BioSoundStudio'
 
 export default function Home() {
   const uploadRef = useRef(null)
@@ -47,6 +48,10 @@ export default function Home() {
 
       <Dashboard />
 
+      <section className="py-16 relative z-10 border-t border-white/10 bg-gradient-to-b from-[#030704] via-[#050e08] to-[#030704]">
+        <BioSoundStudio />
+      </section>
+
       {/* Map section */}
       <section className="py-24 relative z-10 border-t border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -57,7 +62,7 @@ export default function Home() {
       {/* Species preview */}
       <section className="py-24 relative z-10 border-t border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div 
+          <Motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
@@ -72,7 +77,7 @@ export default function Home() {
                 ? `Explora la vida silvestre documentada por la comunidad en los senderos del Cerro San Pedro.`
                 : 'La galería está esperando tu primera contribución. Escanea una especie para iniciar.'}
             </p>
-          </motion.div>
+          </Motion.div>
 
           {preview.length > 0 ? (
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -81,7 +86,7 @@ export default function Home() {
               ))}
             </div>
           ) : (
-            <motion.div 
+            <Motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
@@ -102,11 +107,11 @@ export default function Home() {
                   <span className="relative z-10">Iniciar Expedición Digital</span>
                 </button>
               </div>
-            </motion.div>
+            </Motion.div>
           )}
 
           {preview.length > 0 && (
-            <motion.div 
+            <Motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -119,7 +124,7 @@ export default function Home() {
                 <span>Acceder a la Galería Completa</span>
                 <span className="group-hover:translate-x-2 transition-transform duration-300">→</span>
               </a>
-            </motion.div>
+            </Motion.div>
           )}
         </div>
       </section>
@@ -130,7 +135,7 @@ export default function Home() {
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-3xl h-full bg-primary/20 blur-[150px] rounded-full opacity-50" />
         </div>
         <div className="max-w-4xl mx-auto px-4 text-center relative z-10">
-          <motion.div
+          <Motion.div
             initial={{ opacity: 0, scale: 0.9, y: 40 }}
             whileInView={{ opacity: 1, scale: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
@@ -142,7 +147,7 @@ export default function Home() {
             <p className="text-xl text-slate-400 mb-10 max-w-2xl mx-auto font-light leading-relaxed">
               Cada fotografía que tomas ayuda a mapear y proteger la vida silvestre amenazada de Cochabamba. Tu contribución construye el futuro de nuestra biodiversidad.
             </p>
-            <motion.button
+            <Motion.button
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               onClick={scrollToUpload}
@@ -150,8 +155,8 @@ export default function Home() {
             >
               <div className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:animate-[shimmer_1.5s_infinite]" />
               <span className="relative z-10">Realizar mi primer avistamiento</span>
-            </motion.button>
-          </motion.div>
+            </Motion.button>
+          </Motion.div>
         </div>
       </section>
     </>
